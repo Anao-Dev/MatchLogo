@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatchLogo · encontre sua vibe</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar navbar-expand-lg navbar-modern sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <i class="bi bi-heart-fill" style="color: #F72585;"></i> MatchLogo
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="explorar.php">Explorar</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.php">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="cadastro.php">Cadastro</a></li>
+        <li class="nav-item"><a class="nav-link" href="perfil.php">Perfil</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a href="login.php" class="btn btn-outline-gradient">Entrar</a>
+        <a href="cadastro.php" class="btn btn-gradient">Cadastrar</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h1 class="hero-title">Encontre quem tem a <span class="gradient-text">mesma vibe</span> que você</h1>
+        <p class="hero-sub">MatchLogo conecta pessoas pela energia do momento. Sem joguinhos, só conexões reais com quem compartilha seus gostos agora.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="cadastro.php" class="btn btn-gradient btn-lg">Criar conta grátis</a>
+          <a href="explorar.php" class="btn btn-outline-gradient btn-lg">Explorar perfis</a>
+        </div>
+        <div class="mt-5 d-flex gap-4">
+          <span class="hero-stats"><i class="bi bi-people-fill"></i> +50k matches</span>
+          <span class="hero-stats"><i class="bi bi-music-note-beamed"></i> vibe checks</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3 float-animation">
+          <div class="col-6">
+            <div class="profile-card">
+              <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Perfil feminino">
+              <div class="profile-info">
+                <div class="profile-name">Luna <span>23</span></div>
+                <div class="profile-city"><i class="bi bi-geo-alt-fill"></i> São Paulo</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mt-4">
+            <div class="profile-card">
+              <img src="https://images.unsplash.com/photo-1531891570158-e71b35a485bc?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Perfil masculino">
+              <div class="profile-info">
+                <div class="profile-name">Matheus <span>27</span></div>
+                <div class="profile-city"><i class="bi bi-geo-alt-fill"></i> Rio de Janeiro</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RECURSOS / DIFERENCIAIS ==================== -->
+<section class="features-section">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon gradient-bg">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <h3>Vibe do momento</h3>
+          <p>Conecte-se com quem está na mesma sintonia musical e energética que você agora.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon gradient-bg">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <h3>Perfis verificados</h3>
+          <p>Segurança e autenticidade para você se sentir confiante ao fazer novas conexões.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon gradient-bg">
+            <i class="bi bi-chat-heart"></i>
+          </div>
+          <h3>Matches reais</h3>
+          <p>Nossos algoritmos priorizam afinidade, não apenas aparência. Conexões que duram.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PERFIS EM DESTAQUE ==================== -->
+<section class="featured-profiles">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+      <h2 class="section-title"><span class="gradient-text">Vibes</span> em destaque</h2>
+      <a href="explorar.php" class="btn btn-link">Ver todos <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="profile-card">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=500&fit=crop" alt="Perfil">
+          <div class="profile-info">
+            <div class="profile-name">Isabela <span>24</span></div>
+            <div class="profile-city"><i class="bi bi-geo-alt-fill"></i> Belo Horizonte</div>
+            <div class="action-buttons">
+              <button class="btn-like" onclick="animateLike(this)" aria-label="Curtir"><i class="bi bi-heart"></i></button>
+              <button class="btn-match" onclick="showMatchToast()" aria-label="Dar match"><i class="bi bi-lightning-charge-fill"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="profile-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop" alt="Perfil">
+          <div class="profile-info">
+            <div class="profile-name">Rafael <span>29</span></div>
+            <div class="profile-city"><i class="bi bi-geo-alt-fill"></i> Porto Alegre</div>
+            <div class="action-buttons">
+              <button class="btn-like" onclick="animateLike(this)"><i class="bi bi-heart"></i></button>
+              <button class="btn-match" onclick="showMatchToast()"><i class="bi bi-lightning-charge-fill"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="profile-card">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=500&fit=crop" alt="Perfil">
+          <div class="profile-info">
+            <div class="profile-name">Camila <span>22</span></div>
+            <div class="profile-city"><i class="bi bi-geo-alt-fill"></i> Salvador</div>
+            <div class="action-buttons">
+              <button class="btn-like" onclick="animateLike(this)"><i class="bi bi-heart"></i></button>
+              <button class="btn-match" onclick="showMatchToast()"><i class="bi bi-lightning-charge-fill"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA FINAL ==================== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card glass-card text-center">
+      <h2 class="display-5 fw-bold mb-4">Pronto para encontrar sua vibe?</h2>
+      <p class="lead mb-4">Milhares de pessoas já estão conectando por aqui. O próximo match pode ser você.</p>
+      <a href="cadastro.html" class="btn btn-gradient btn-lg">Começar agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-heart-fill" style="color: #F72585;"></i> MatchLogo
+        </a>
+        <p class="mt-3 text-secondary">Conectando pessoas pela mesma vibe desde 2025.</p>
+      </div>
+      <div class="col-md-2">
+        <h5>Produto</h5>
+        <ul class="list-unstyled">
+          <li><a href="explorar.php">Explorar</a></li>
+          <li><a href="login.php">Login</a></li>
+          <li><a href="cadastro.php">Cadastro</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <h5>Recursos</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Segurança</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Ajuda</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>Baixe o app</h5>
+        <div class="d-flex gap-2">
+          <span class="badge bg-dark p-3"><i class="bi bi-apple"></i> App Store</span>
+          <span class="badge bg-dark p-3"><i class="bi bi-google-play"></i> Google Play</span>
+        </div>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="text-center text-secondary">
+      <small>&copy; 2025 MatchLogo. Todos os direitos reservados.</small>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast de match -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="matchToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body">
+        <i class="bi bi-lightning-charge-fill me-2" style="color: #F72585;"></i> Match! Vibe compatível.
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html> 
