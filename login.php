@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -10,6 +13,28 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- CSS principal -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+    .alert-need-login {
+        background: linear-gradient(135deg, #7B2CBF10, #F7258510);
+        border-left: 4px solid var(--rosa);
+        border-radius: 40px;
+        padding: 20px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .alert-need-login i {
+        font-size: 2rem;
+        color: var(--rosa);
+    }
+
+    .alert-need-login p {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+    </style>
 </head>
 
 <body>
@@ -26,10 +51,9 @@
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-                    <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explorar.php">Explorar</a></li>
                     <li class="nav-item"><a class="nav-link active" href="login.php">Login</a></li>
                     <li class="nav-item"><a class="nav-link" href="cadastro.php">Cadastro</a></li>
-                    <li class="nav-item"><a class="nav-link" href="perfil.php">Perfil</a></li>
                 </ul>
                 <div class="d-flex gap-2">
                     <a href="login.php" class="btn btn-outline-gradient">Entrar</a>
@@ -44,15 +68,34 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-8 col-lg-6 col-xl-5">
+
+                    <!-- Mensagem de redirecionamento -->
+                    <?php if (isset($_GET['error']) && $_GET['error'] == 'need_login'): ?>
+                    <div class="alert-need-login">
+                        <i class="bi bi-shield-lock-fill"></i>
+                        <div>
+                            <strong>Área restrita!</strong>
+                            <p>Você precisa estar logado para acessar a página de explorar. Faça login ou crie uma
+                                conta.</p>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+
+                    <?php if (isset($_GET['email_verificado'])): ?>
+                    <div class="alert alert-success mt-3 rounded-5">
+                        <i class="bi bi-check-circle me-2"></i> Email já verificado! Faça login.
+                    </div>
+                    <?php endif; ?>
+
                     <!-- Card principal -->
                     <div class="auth-card glass-card">
                         <div class="auth-header text-center">
                             <h1 class="auth-title gradient-text">Bem-vindo de volta</h1>
                             <p class="auth-subtitle">Faça login e continue matchando</p>
-                        </div> ./
-                        <!-- FORMULÁRIO DE LOGIN (PHP ready) -->
+                        </div>
+
+                        <!-- FORMULÁRIO DE LOGIN -->
                         <form action="./functions_php/login_process.php" method="POST" class="auth-form" id="loginForm">
-                            <!-- Campo oculto CSRF (para segurança futura) -->
                             <input type="hidden" name="csrf_token" value="">
 
                             <div class="form-floating mb-3">
@@ -103,24 +146,26 @@
                         </form>
                     </div>
 
-                    <!-- Mensagens de erro/sucesso (para feedback PHP) -->
+                    <!-- Mensagens de erro/sucesso -->
                     <?php if (isset($_GET['error'])): ?>
+                    <?php if ($_GET['error'] == 'invalid'): ?>
                     <div class="alert alert-danger mt-3 rounded-5">
-                        <i class="bi bi-exclamation-triangle me-2"></i>
-                        <?php 
-              $error = $_GET['error'];
-              if ($error == 'invalid') echo 'E-mail ou senha inválidos.';
-              elseif ($error == 'empty') echo 'Preencha todos os campos.';
-              elseif ($error == 'notfound') echo 'Usuário não encontrado.';
-              else echo 'Erro ao fazer login. Tente novamente.';
-            ?>
+                        <i class="bi bi-exclamation-triangle me-2"></i> E-mail ou senha inválidos.
                     </div>
+                    <?php elseif ($_GET['error'] == 'empty'): ?>
+                    <div class="alert alert-danger mt-3 rounded-5">
+                        <i class="bi bi-exclamation-triangle me-2"></i> Preencha todos os campos.
+                    </div>
+                    <?php elseif ($_GET['error'] == 'notfound'): ?>
+                    <div class="alert alert-danger mt-3 rounded-5">
+                        <i class="bi bi-exclamation-triangle me-2"></i> Usuário não encontrado.
+                    </div>
+                    <?php endif; ?>
                     <?php endif; ?>
 
                     <?php if (isset($_GET['success']) && $_GET['success'] == 'cadastro'): ?>
                     <div class="alert alert-success mt-3 rounded-5">
-                        <i class="bi bi-check-circle me-2"></i>
-                        Cadastro realizado com sucesso! Faça login.
+                        <i class="bi bi-check-circle me-2"></i> Cadastro realizado com sucesso! Faça login.
                     </div>
                     <?php endif; ?>
                 </div>
